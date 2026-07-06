@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "Vendor Details API",
+    "description": "Backend Developer (Fresher) assignment - GET /api/vendor/{vendor_id}/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "vendor_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get Vendor Details - Success",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/vendor/{{vendor_id}}/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "vendor", "{{vendor_id}}", ""]
+        },
+        "description": "Fetches complete vendor details for a valid, existing vendor ID."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Vendor Details - Vendor Not Found",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/vendor/9999/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "vendor", "9999", ""]
+        },
+        "description": "Requests a vendor_id that does not exist in the database. Expected: 404 Not Found."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Vendor Details - Invalid Vendor ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/vendor/abc/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "vendor", "abc", ""]
+        },
+        "description": "Sends a non-numeric vendor_id. Expected: 400 Bad Request."
+      },
+      "response": []
+    }
+  ]
+}
